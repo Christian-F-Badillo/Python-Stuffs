@@ -1,0 +1,39 @@
+Proyecto: Análisis Exploratorio y Visualización de Datos con Pandas y Matplotlib 📊
+¡Bienvenido! Hoy entrarás en el terreno de la Ciencia de Datos y Analítica utilizando el ecosistema estándar de la industria: Jupyter Notebooks, Pandas y Matplotlib. Aprenderás a cargar un dataset real, auditar y limpiar datos sucios (valores nulos y duplicados), transformar tablas creando nuevas columnas calculadas, agrupar y ordenar métricas clave, y comunicar tus hallazgos mediante gráficos de barras y líneas.
+
+
+El Escenario
+Eres el analista de datos de una plataforma de comercio electrónico que vende tecnología y accesorios en Latinoamérica. La gerencia te ha entregado el registro de ventas del semestre (ventas_ecommerce.csv), pero los datos vienen con errores de captura: filas duplicadas, precios faltantes y fechas como texto. Tu misión es construir un flujo de análisis en un Jupyter Notebook (.ipynb) que limpie el dataset, calcule ingresos netos y márgenes de ganancia, identifique qué categorías generan más ingresos y visualice la evolución mensual de ventas.
+
+
+Requisitos Técnicos del Proyecto
+
+
+Entorno Jupyter Notebook: Organiza el proyecto en celdas independientes (.ipynb) combinando bloques explicativos en Markdown y bloques ejecutables en Python. (Nota: El código también incluye la generación automática del archivo ventas_ecommerce.csv en la Celda 1 para que puedas ejecutarlo inmediatamente sin depender de descargas externas).
+
+
+Exploración inicial (Pandas): Carga el dataset con pd.read_csv() e inspecciona su estructura usando .head(), .info(), .describe() y .isnull().sum().
+
+
+Limpieza de datos: Elimina filas duplicadas con .drop_duplicates(), rellena o descarta valores nulos con .fillna() / .dropna() y convierte la columna de fecha al formato temporal con pd.to_datetime().
+
+
+Transformación y creación de columnas: Crea una columna ingreso_total (cantidad * precio_unitario) y una columna mes extraída de la fecha (df["fecha"].dt.to_period("M")).
+
+
+Conteo, ordenamiento y agrupación:
+
+
+Cuenta transacciones por país usando .value_counts().
+
+
+Agrupa los ingresos por categoría con .groupby("categoria")["ingreso_total"].sum() y ordénalos de mayor a menor con .sort_values(ascending=False).
+
+
+Visualización (Matplotlib): Genera dos gráficos claros con títulos, etiquetas en los ejes y cuadrícula:
+
+
+Un gráfico de barras (plt.bar) comparando los ingresos totales por categoría.
+
+
+Un gráfico de líneas (plt.plot) mostrando la tendencia de ingresos mensuales.
